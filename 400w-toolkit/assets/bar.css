@@ -96,19 +96,20 @@
 #wpadminbar #wp-admin-bar-my-account.with-avatar #wp-admin-bar-user-actions > li { margin-left: 0; }
 
 @media screen and (min-width: 783px) {
-	/* On the website the bar keeps its usual height, so themes with sticky headers still line up. */
-	#wpadminbar .ab-top-menu > li > .ab-item { padding: 0 12px; }
-	#wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { float: left; box-sizing: border-box; width: 19px; height: 32px; margin: 0 8px 0 0; padding: 0; }
-
-	#wpadminbar #wp-toolbar .ab-item > .fwtk-bar-icon.ab-icon { top: 0; }
-	/* Other plugins' screens keep the usual height, because some place their own bars right below it. */
-	html.wp-toolbar:has(> body.fwtk-tall) { --wp-admin--admin-bar--height: 48px; }
-	.fwtk-tall #wpadminbar,
-	.fwtk-tall #wpadminbar .ab-top-menu > li > .ab-item,
-	.fwtk-tall #wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { height: 48px; }
-	.fwtk-tall #wpadminbar .quicklinks > ul > li > a,
-	.fwtk-tall #wpadminbar .ab-top-menu > li > .ab-item { line-height: 48px; }
-	.fwtk-tall #wpadminbar .fwtk-initials { width: 30px; height: 30px; font-size: 12px; }
+	/* One height on every screen. bar.js moves other plugins' and themes' fixed bars to match. */
+	html:root { --wp-admin--admin-bar--height: 40px; }
+	html:root:has(> body.is-fullscreen-mode) { --wp-admin--admin-bar--height: 0px; }
+	#wpadminbar,
+	#wpadminbar .ab-top-menu > li > .ab-item,
+	#wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { height: 40px; }
+	#wpadminbar .quicklinks > ul > li > a,
+	#wpadminbar .ab-top-menu > li > .ab-item { padding: 0 12px; line-height: 40px; }
+	#wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { top: 0; float: left; box-sizing: border-box; width: 19px; margin: 0 8px 0 0; padding: 0; }
+	#wpadminbar .fwtk-initials { width: 28px; height: 28px; font-size: 12px; }
+	/* Other plugins line their icons up with a 32px bar. */
+	#wpadminbar .ab-top-menu > li > .ab-item::before,
+	#wpadminbar .ab-top-menu > li > .ab-item > .ab-icon:not(.fwtk-bar-icon),
+	#wpadminbar .ab-top-menu > li > .ab-item > .dashicons:not(.ab-icon) { margin-top: 4px; }
 }
 @media screen and (max-width: 782px) {
 	#wpadminbar .fwtk-bar-icon .fwtk-icon { width: 26px; height: 26px; }

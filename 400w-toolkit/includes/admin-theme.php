@@ -51,6 +51,11 @@ add_action(
 			fwtk_enqueue_fonts();
 			wp_enqueue_style( 'fwtk-bar', FWTK_URL . 'assets/bar.css', array( 'admin-bar' ), FWTK_VERSION );
 			wp_add_inline_style( 'fwtk-bar', fwtk_css_vars() );
+			// WordPress makes room for a 32px bar, unless the theme handles it.
+			if ( false !== strpos( implode( '', (array) wp_styles()->get_data( 'admin-bar', 'after' ) ), 'margin-top: 32px' ) ) {
+				wp_add_inline_style( 'fwtk-bar', '@media screen and (min-width: 783px) { html:root { margin-top: 40px !important; } }' );
+			}
+			wp_enqueue_script( 'fwtk-bar', FWTK_URL . 'assets/bar.js', array(), FWTK_VERSION, true );
 		}
 	},
 	100
@@ -59,6 +64,7 @@ add_action(
 	'admin_enqueue_scripts',
 	static function () {
 		wp_enqueue_style( 'fwtk-bar', FWTK_URL . 'assets/bar.css', array( 'admin-bar' ), FWTK_VERSION );
+		wp_enqueue_script( 'fwtk-bar', FWTK_URL . 'assets/bar.js', array(), FWTK_VERSION, true );
 	},
 	100
 );
@@ -69,7 +75,6 @@ add_filter(
 		$brand    = fwtk_brand();
 		$classes .= ' fwtk';
 		$classes .= fwtk_styled_screen() ? ' fwtk-content' : '';
-		$classes .= fwtk_styled_screen() || 'toplevel_page_' . FWTK_PAGE === get_current_screen()->id ? ' fwtk-tall' : '';
 		$classes .= $brand['side_image'] ? ' fwtk-side-image' : ( $brand['side_pattern'] && get_option( 'fwtk_pattern' ) ? ' fwtk-side-pattern' : '' );
 		return $classes . ' ';
 	}

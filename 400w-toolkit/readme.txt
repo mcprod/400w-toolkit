@@ -3,7 +3,7 @@ Contributors: 400west
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,10 @@ Scrambles email addresses in the page source and restores them in the visitor's 
 Google Fonts are loaded from fonts.googleapis.com. Settings stay in the database when the plugin is deactivated, and are removed when it is deleted.
 
 == Changelog ==
+
+= 1.3.1 =
+* The admin bar is now the same height on every screen and on the website.
+* Fixed: icons from other plugins sat too high in the admin bar.
 
 = 1.3.0 =
 * New: updates come from GitHub and install automatically. To turn that off for a site, use the Automatic Updates column on the Plugins screen.

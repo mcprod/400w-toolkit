@@ -233,7 +233,7 @@ body.fwtk {
 
 /* ---- Block editor frame ---- */
 @media screen and (min-width: 783px) {
-	.fwtk-tall:not(.is-fullscreen-mode) .interface-interface-skeleton { top: 48px; }
+	.fwtk:not(.is-fullscreen-mode) .interface-interface-skeleton { top: 40px; }
 }
 .fwtk .editor-header .components-button.is-pressed,
 .fwtk .editor-header .components-button[aria-pressed="true"],

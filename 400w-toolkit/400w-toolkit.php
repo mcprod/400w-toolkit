@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       400 West Toolkit
  * Description:       White-label login and dashboard, menu access by role or user, PHP code snippets, and email address protection. Turn each feature on or off.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            400 West
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const FWTK_VERSION = '1.3.0';
+const FWTK_VERSION = '1.3.1';
 const FWTK_FILE    = __FILE__;
 const FWTK_PAGE    = '400w-toolkit';
 
