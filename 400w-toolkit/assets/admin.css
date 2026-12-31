@@ -1,0 +1,307 @@
+/* Sidebar and shared admin colors, on every admin screen. */
+body.fwtk {
+	--wp-admin-theme-color: var(--fwtk-accent);
+	--wp-admin-theme-color--rgb: var(--fwtk-accent-rgb);
+	--wp-admin-theme-color-darker-10: var(--fwtk-accent-10);
+	--wp-admin-theme-color-darker-10--rgb: var(--fwtk-accent-rgb);
+	--wp-admin-theme-color-darker-20: var(--fwtk-accent-20);
+	--wp-admin-theme-color-darker-20--rgb: var(--fwtk-accent-rgb);
+	--wpds-color-background-interactive-brand-strong: var(--fwtk-accent);
+	--wpds-color-background-interactive-brand-strong-active: var(--fwtk-accent-10);
+	--wpds-color-foreground-interactive-brand: var(--fwtk-accent);
+	--wpds-color-foreground-interactive-brand-active: var(--fwtk-accent-20);
+	--wpds-color-stroke-interactive-brand: var(--fwtk-accent);
+	--wpds-color-stroke-focus: var(--fwtk-accent);
+}
+
+/* ---- Sidebar ---- */
+.fwtk #adminmenuback,
+.fwtk #adminmenuwrap { background: var(--fwtk-side); }
+.fwtk #adminmenu,
+.fwtk #adminmenu .wp-has-current-submenu .wp-submenu,
+.fwtk #adminmenu .wp-has-current-submenu.opensub .wp-submenu { background: none; }
+.fwtk #adminmenuwrap { background: none; }
+.fwtk.fwtk-side-image #adminmenuback { background: var(--fwtk-side) var(--fwtk-side-image) center / cover no-repeat; }
+.fwtk.fwtk-side-image #adminmenuback::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--fwtk-side);
+	opacity: 0.78;
+}
+.fwtk.fwtk-side-pattern #adminmenuback::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--fwtk-on-side);
+	opacity: 0.07;
+	-webkit-mask: var(--fwtk-side-pattern) 0 0 / 120px 120px;
+	mask: var(--fwtk-side-pattern) 0 0 / 120px 120px;
+}
+.fwtk #adminmenu { display: flex; flex-direction: column; font-family: var(--fwtk-body); }
+.fwtk #adminmenu a,
+.fwtk #adminmenu div.wp-menu-image::before,
+.fwtk #collapse-button { color: var(--fwtk-on-side); }
+.fwtk #adminmenu div.wp-menu-image::before { opacity: 0.9; }
+.fwtk #adminmenu li.wp-menu-separator { height: 8px; margin: 0; }
+.fwtk #adminmenu div.separator { border: 0; }
+.fwtk .fwtk-brand { order: -1; }
+.fwtk #adminmenu .fwtk-brand a {
+	padding: 6px 10px 24px;
+	font-family: var(--fwtk-head);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.15;
+	overflow-wrap: break-word;
+}
+.fwtk #adminmenu .fwtk-brand a:hover,
+.fwtk #adminmenu .fwtk-brand a:focus { box-shadow: none; color: var(--fwtk-on-side); }
+.fwtk-brand .fwtk-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 72px; }
+.fwtk #adminmenu .fwtk-support {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 26px 0 0;
+	padding: 0 14px;
+	color: var(--fwtk-on-side);
+	font-size: 14px;
+}
+.fwtk #adminmenu .fwtk-support a { padding: 6px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.fwtk #adminmenu .fwtk-support a:hover,
+.fwtk #adminmenu .fwtk-support a:focus { box-shadow: none; }
+
+.fwtk #adminmenu li.menu-top:hover,
+.fwtk #adminmenu li.opensub > a.menu-top,
+.fwtk #adminmenu li > a.menu-top:focus { background: none; color: var(--fwtk-on-side); }
+.fwtk #adminmenu a:hover,
+.fwtk #adminmenu a:focus-visible { box-shadow: none; }
+.fwtk #adminmenu a.menu-top { border-radius: 14px; font-size: 15px; font-weight: 600; }
+.fwtk #adminmenu li.menu-top:not(.wp-has-current-submenu):not(.current):hover > a.menu-top,
+.fwtk #adminmenu li.opensub:not(.wp-has-current-submenu) > a.menu-top {
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--fwtk-on-side) 14%, transparent);
+}
+.fwtk #adminmenu a.menu-top:focus-visible,
+.fwtk #adminmenu .wp-submenu a:focus-visible,
+.fwtk #collapse-button:focus-visible { outline: 2px solid var(--fwtk-on-side); outline-offset: -2px; border-radius: 14px; }
+.fwtk #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+.fwtk #adminmenu li.current a.menu-top,
+.fwtk #adminmenu li.wp-has-current-submenu > a.menu-top:hover,
+.fwtk #adminmenu li.current > a.menu-top:hover {
+	border-radius: 14px;
+	background: var(--fwtk-on-side);
+	color: var(--fwtk-side);
+}
+.fwtk #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu div.wp-menu-image::before,
+.fwtk #adminmenu li.current a.menu-top div.wp-menu-image::before { color: var(--fwtk-side); opacity: 1; }
+.fwtk #adminmenu li.menu-top.menu-top div.wp-menu-image { color: var(--fwtk-on-side); }
+.fwtk #adminmenu li.wp-has-current-submenu.menu-top a.wp-has-current-submenu div.wp-menu-image,
+.fwtk #adminmenu li.current.menu-top a.menu-top div.wp-menu-image { color: var(--fwtk-side); }
+.fwtk #adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after,
+.fwtk #adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within::after,
+.fwtk ul#adminmenu a.wp-has-current-submenu::after,
+.fwtk ul#adminmenu > li.current > a.current::after { display: none; }
+.fwtk #adminmenu .wp-submenu a { color: var(--fwtk-on-side); font-size: 14px; }
+.fwtk #adminmenu .wp-submenu a:hover,
+.fwtk #adminmenu .wp-submenu a:focus { color: var(--fwtk-on-side); }
+.fwtk:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu > li > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fwtk #adminmenu .wp-submenu li.current a { color: var(--fwtk-on-side); font-weight: 700; }
+.fwtk #adminmenu .awaiting-mod,
+.fwtk #adminmenu .menu-counter,
+.fwtk #adminmenu .update-plugins {
+	height: auto;
+	min-width: 20px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var(--fwtk-on-side);
+	color: var(--fwtk-side);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 20px;
+}
+.fwtk #adminmenu li.current a .awaiting-mod,
+.fwtk #adminmenu li a.wp-has-current-submenu .update-plugins,
+.fwtk #adminmenu li a.wp-has-current-submenu .awaiting-mod,
+.fwtk #adminmenu li a.wp-has-current-submenu .menu-counter { background: var(--fwtk-side); color: var(--fwtk-on-side); }
+
+/* Pop-out submenus */
+.fwtk #adminmenu .wp-not-current-submenu .wp-submenu,
+.fwtk.folded #adminmenu .wp-has-current-submenu .wp-submenu {
+	box-sizing: border-box;
+	min-width: 200px;
+	padding: 8px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 14px 40px rgba(0, 0, 0, 0.26);
+}
+.fwtk #adminmenu .wp-not-current-submenu .wp-submenu a,
+.fwtk.folded #adminmenu .wp-has-current-submenu .wp-submenu a {
+	padding: 8px 12px;
+	border-radius: 10px;
+	color: var(--fwtk-text);
+	font-weight: 500;
+}
+.fwtk #adminmenu .wp-not-current-submenu .wp-submenu a:hover,
+.fwtk #adminmenu .wp-not-current-submenu .wp-submenu a:focus,
+.fwtk.folded #adminmenu .wp-has-current-submenu .wp-submenu a:hover { background: var(--fwtk-tint); }
+.fwtk #adminmenu .wp-not-current-submenu .wp-submenu a:focus-visible { outline-color: var(--fwtk-accent); }
+.fwtk #adminmenu .wp-submenu .wp-submenu-head { background: none; color: var(--fwtk-muted); font-size: 13px; }
+
+.fwtk #adminmenu .wp-submenu .elementor-has-flyout:hover > a { background: var(--fwtk-tint); }
+.fwtk:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu .elementor-has-flyout:hover > a { background: none; }
+.fwtk #collapse-button:hover,
+.fwtk #collapse-button:focus { background: none; color: var(--fwtk-on-side); }
+/* Menus inside a pop-out menu, such as Elementor > Editor */
+.fwtk #adminmenu .wp-submenu li ul {
+	box-sizing: border-box;
+	min-width: 200px;
+	padding: 8px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 14px 40px rgba(0, 0, 0, 0.26);
+}
+.fwtk #adminmenu .wp-submenu li ul li a,
+.fwtk.folded #adminmenu .wp-submenu li ul li a {
+	padding: 8px 12px;
+	border-radius: 10px;
+	background: none;
+	color: var(--fwtk-text);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.fwtk #adminmenu .wp-submenu li ul li a:hover,
+.fwtk #adminmenu .wp-submenu li ul li a:focus { background: var(--fwtk-tint); color: var(--fwtk-text); }
+.fwtk #adminmenu .wp-submenu li ul li a:focus-visible { outline-color: var(--fwtk-accent); }
+.fwtk #adminmenu .wp-submenu li ul li.current > a { background: var(--fwtk-tint); color: var(--fwtk-accent); font-weight: 700; }
+.fwtk #adminmenu .wp-submenu li ul li[class*="divider"],
+.fwtk #adminmenu .wp-submenu li ul li[class*="separator"] { margin: 6px 12px; border-color: var(--fwtk-line); }
+@media screen and (min-width: 783px) {
+	.fwtk #adminmenu .wp-submenu .elementor-submenu-flyout,
+	.fwtk #adminmenu .wp-submenu .elementor-submenu-flyout .elementor-submenu-flyout { inset-inline-start: calc(100% + 12px); top: -8px; }
+	/* Keeps the menu open while the pointer crosses the gap. */
+	.fwtk #adminmenu .wp-submenu .elementor-submenu-flyout::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		inset-inline-start: -14px;
+		width: 14px;
+	}
+	.fwtk #adminmenu .wp-submenu .elementor-has-flyout > a { padding-inline-end: 12px; }
+	.fwtk #adminmenu .wp-submenu .elementor-submenu-flyout .elementor-has-flyout > a { padding-inline-end: 28px; }
+}
+
+@media screen and (min-width: 961px) {
+	.fwtk:not(.folded) #adminmenuback,
+	.fwtk:not(.folded) #adminmenuwrap { width: 240px; }
+	.fwtk:not(.folded) #adminmenu { box-sizing: border-box; width: 240px; margin: 0; padding: 26px 16px 20px; }
+	.fwtk:not(.folded) #wpcontent,
+	.fwtk:not(.folded) #wpfooter { margin-left: 240px; }
+	.fwtk:not(.folded) .interface-interface-skeleton { left: 240px; }
+	.fwtk.is-fullscreen-mode .interface-interface-skeleton { left: 0; }
+	.fwtk:not(.folded) #adminmenu li.menu-top { min-height: 44px; margin-bottom: 3px; }
+	.fwtk:not(.folded) #adminmenu a.menu-top { display: flex; align-items: center; min-height: 44px; }
+	.fwtk:not(.folded) #adminmenu div.wp-menu-image { float: none; flex: none; display: grid; place-items: center; width: 44px; height: 44px; }
+	.fwtk:not(.folded) #adminmenu div.wp-menu-image::before { padding: 0; }
+	.fwtk:not(.folded) #adminmenu div.wp-menu-image br { display: none; }
+	.fwtk:not(.folded) #adminmenu div.wp-menu-image img { padding: 0; }
+	.fwtk:not(.folded) #adminmenu div.wp-menu-name { flex: 1; min-width: 0; padding: 8px 12px 8px 0; }
+	.fwtk:not(.folded) #adminmenu .wp-not-current-submenu .wp-submenu { left: 204px; }
+	.fwtk:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu { width: auto; padding: 6px 0 8px; }
+	.fwtk:not(.folded) #adminmenu .wp-has-current-submenu ul > li > a { padding: 7px 12px 7px 44px; }
+	.fwtk:not(.folded) #collapse-button { display: flex; align-items: center; width: 100%; height: 44px; font-size: 14px; }
+	.fwtk:not(.folded) #collapse-button .collapse-button-icon { display: grid; place-items: center; width: 44px; height: 44px; position: static; }
+	.fwtk:not(.folded) #collapse-button .collapse-button-label { position: static; padding: 0; top: auto; left: auto; }
+}
+@media screen and (max-width: 960px) and (min-width: 783px) {
+	.fwtk.auto-fold .fwtk-brand,
+	.fwtk.auto-fold #adminmenu .fwtk-support { display: none; }
+}
+.fwtk.folded .fwtk-brand,
+.fwtk #adminmenu.fwtk-none,
+.fwtk.folded #adminmenu .fwtk-support { display: none; }
+@media screen and (max-width: 782px) {
+	.fwtk .auto-fold #adminmenu,
+	.fwtk #adminmenu { background: var(--fwtk-side); }
+	.fwtk #adminmenu .fwtk-brand a { padding: 16px 14px 12px; }
+	.fwtk #adminmenu .fwtk-support { margin: 12px 0 24px; }
+	.fwtk #adminmenu .wp-not-current-submenu .wp-submenu { box-shadow: none; margin: 0 8px; }
+}
+
+/* ---- Block editor frame ---- */
+@media screen and (min-width: 783px) {
+	.fwtk-tall:not(.is-fullscreen-mode) .interface-interface-skeleton { top: 48px; }
+}
+.fwtk .editor-header .components-button.is-pressed,
+.fwtk .editor-header .components-button[aria-pressed="true"],
+.fwtk .editor-header .components-button[aria-expanded="true"]:not(.is-primary) { background: var(--fwtk-tint); color: var(--fwtk-accent); }
+.fwtk .editor-header .components-button.is-pressed::before { background: none; }
+.fwtk-back { display: none; }
+.fwtk .editor-header { font-family: var(--fwtk-body); }
+.fwtk .interface-interface-skeleton__sidebar,
+.fwtk .interface-interface-skeleton__footer,
+.fwtk .components-popover__content,
+.fwtk .components-modal__frame { font-family: var(--fwtk-body); }
+.fwtk .interface-interface-skeleton__header { height: auto; }
+.fwtk .editor-header .components-button.is-primary,
+.fwtk .editor-post-publish-panel .components-button.is-primary {
+	background: var(--fwtk-button);
+	color: var(--fwtk-on-button);
+	border-radius: 11px;
+	font-weight: 700;
+}
+.fwtk .editor-header .components-button.is-primary:not(:disabled):hover { background: var(--fwtk-button-alt); }
+.fwtk .editor-header .components-button.is-primary:disabled,
+.fwtk .editor-header .components-button.is-primary[aria-disabled="true"] { opacity: 0.6; }
+.fwtk .editor-header .components-button.editor-post-publish-button { padding: 0 20px; }
+.fwtk .editor-header .components-button { border-radius: 11px; }
+.fwtk .editor-document-tools__left .components-button.editor-document-tools__inserter-toggle { background: var(--fwtk-tint); color: var(--fwtk-accent); }
+.fwtk .editor-document-tools__left .components-button.editor-document-tools__inserter-toggle:hover { background: var(--fwtk-button); color: var(--fwtk-on-button); }
+.fwtk .editor-document-bar { background: none; }
+.fwtk .interface-complementary-area,
+.fwtk .interface-complementary-area .components-panel,
+.fwtk .interface-complementary-area .components-panel__header { background: var(--fwtk-tint-soft); }
+.fwtk .interface-complementary-area { color: var(--fwtk-text); }
+.fwtk .interface-complementary-area .components-panel__body,
+.fwtk .interface-complementary-area .components-panel__header,
+.fwtk .interface-interface-skeleton__sidebar,
+.fwtk .interface-interface-skeleton__header { border-color: var(--fwtk-line); }
+.fwtk .interface-complementary-area h2,
+.fwtk .interface-complementary-area .components-panel__body-toggle { font-family: var(--fwtk-body); font-size: 15px; font-weight: 700; color: var(--fwtk-text); }
+.fwtk .interface-complementary-area .components-text-control__input,
+.fwtk .interface-complementary-area .components-textarea-control__input,
+.fwtk .interface-complementary-area .components-form-token-field__input-container { border-radius: 11px; border-color: var(--fwtk-edge); background: #fff; }
+.fwtk .editor-post-featured-image__toggle { min-height: 96px; border-radius: 14px; background: var(--fwtk-tint); }
+.fwtk .editor-post-panel__row-control .components-button { color: var(--fwtk-accent); font-weight: 600; border-radius: 9px; }
+.fwtk .interface-complementary-area .components-button.is-secondary { border-radius: 14px; }
+.fwtk .components-modal__frame { border-radius: 20px; }
+.fwtk .block-editor-block-contextual-toolbar.has-fixed-toolbar,
+.fwtk .block-editor-block-toolbar { font-family: var(--fwtk-body); }
+@media screen and (min-width: 1200px) {
+	.fwtk:not(.is-fullscreen-mode) .fwtk-back { display: flex; margin: 0 -8px 0 16px; }
+	.fwtk .fwtk-back a {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 36px;
+		padding: 0 12px 0 6px;
+		border-radius: 11px;
+		color: var(--fwtk-text);
+		font-size: 14px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.fwtk .fwtk-back a:hover { background: var(--fwtk-tint); }
+	.fwtk .fwtk-back .fwtk-icon { transform: rotate(180deg); }
+}
+.fwtk .components-modal__frame,
+.fwtk .components-popover { --wp-components-color-accent: var(--fwtk-accent); --wp-components-color-accent-darker-10: var(--fwtk-accent-10); --wp-components-color-accent-darker-20: var(--fwtk-accent-20); }
+.fwtk .components-button.is-destructive { --wp-components-color-accent: #cc1818; }
+/* Elementor draws its own icon on top of the standard one. */
+.fwtk #adminmenu #toplevel_page_elementor-home .wp-menu-image svg { display: none; }
+.fwtk [data-wpds-theme-provider-id] { --wp-admin-theme-color: var(--fwtk-accent); --wp-admin-theme-color--rgb: var(--fwtk-accent-rgb); }
+.fwtk fieldset.media-edit .media-edit__picker-button:not(.has-attachment) { min-height: 88px; border-color: var(--fwtk-accent); border-radius: 14px; background: var(--fwtk-tint); color: var(--fwtk-accent); font-weight: 600; }

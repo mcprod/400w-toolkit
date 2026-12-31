@@ -1,0 +1,252 @@
+/* White-label login. Colors and fonts come from the --fwtk-* properties. */
+body.fwtk-login {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	height: auto;
+	padding: 32px 20px;
+	background: var(--fwtk-login-bg);
+	color: var(--fwtk-text);
+	font-family: var(--fwtk-body);
+	font-size: 15px;
+}
+.fwtk-login.fwtk-has-image {
+	background:
+		linear-gradient(var(--fwtk-overlay), var(--fwtk-overlay)) fixed,
+		var(--fwtk-login-image) center / cover no-repeat fixed,
+		var(--fwtk-login-bg);
+}
+.fwtk-login.fwtk-has-pattern::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--fwtk-on-login);
+	opacity: 0.13;
+	-webkit-mask: var(--fwtk-login-pattern) 0 0 / 120px 120px;
+	mask: var(--fwtk-login-pattern) 0 0 / 120px 120px;
+	pointer-events: none;
+}
+.fwtk-card {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+	max-width: 980px;
+	border-radius: 28px;
+	overflow: hidden;
+	background: #fff;
+}
+.fwtk-panel {
+	box-sizing: border-box;
+	flex: 1 1 320px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 36px;
+	padding: clamp(28px, 4vw, 52px);
+	background: var(--fwtk-panel);
+	overflow-wrap: anywhere;
+}
+.fwtk-panel p { margin: 0; }
+.fwtk-panel-logo:empty { display: none; }
+.fwtk-panel .fwtk-logo {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: min(100%, 260px);
+	max-height: 110px;
+}
+.fwtk-panel-text { display: flex; flex-direction: column; gap: 14px; }
+.fwtk-panel .fwtk-panel-name {
+	font-family: var(--fwtk-head);
+	font-size: clamp(32px, 3.4vw, 46px);
+	font-weight: 700;
+	line-height: 1.06;
+	letter-spacing: -0.02em;
+	overflow-wrap: break-word;
+}
+.fwtk-panel-message { font-size: 17px; line-height: 1.5; }
+.fwtk-panel-help { display: flex; flex-direction: column; gap: 6px; }
+.fwtk-panel-help a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.fwtk-form {
+	box-sizing: border-box;
+	flex: 1.2 1 380px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(28px, 4vw, 52px);
+}
+
+.fwtk-login #login { width: 100%; max-width: none; margin: 0; padding: 0; }
+.fwtk-card .wp-login-logo { display: none; }
+.interim-login.fwtk-login { background: #fff; }
+.interim-login.fwtk-login::before { display: none; }
+.interim-login.fwtk-login #login { max-width: 360px; }
+.interim-login .wp-login-logo a {
+	width: auto;
+	height: auto;
+	background: none;
+	color: var(--fwtk-text);
+	font: 700 24px/1.2 var(--fwtk-head);
+	text-indent: 0;
+}
+
+.fwtk-login #login form {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	overflow: visible;
+}
+.fwtk-login #login form p { margin: 0 0 20px; }
+.fwtk-login #login form .user-pass-wrap { margin-bottom: 20px; }
+.fwtk-login #login label {
+	display: inline-block;
+	margin-bottom: 8px;
+	color: var(--fwtk-text);
+	font-size: 15px;
+	font-weight: 600;
+}
+.fwtk-login #login input[type="text"],
+.fwtk-login #login input[type="email"],
+.fwtk-login #login input[type="password"],
+.fwtk-login select {
+	box-sizing: border-box;
+	width: 100%;
+	height: 52px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--fwtk-edge);
+	border-radius: 14px;
+	background-color: #fff;
+	box-shadow: none;
+	color: var(--fwtk-text);
+	font-family: inherit;
+	font-size: 16px;
+}
+.fwtk-login #login .wp-pwd input { padding-right: 54px; }
+.fwtk-login #login input:focus,
+.fwtk-login select:focus {
+	border-color: var(--fwtk-accent);
+	box-shadow: 0 0 0 2px var(--fwtk-accent);
+	outline: 2px solid transparent;
+}
+.fwtk-login #login .wp-hide-pw {
+	top: 4px;
+	right: 4px;
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	min-height: 44px;
+	border-radius: 11px;
+	color: var(--fwtk-accent);
+}
+.fwtk-login #login .wp-hide-pw .dashicons { top: 0; }
+.fwtk-login #login .forgetmenot {
+	float: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 32px;
+}
+.fwtk-login #login .forgetmenot label { margin: 0; font-weight: 400; }
+.fwtk-login #login input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	margin: 0;
+	border: 1px solid var(--fwtk-edge);
+	border-radius: 5px;
+}
+.fwtk-login #login input[type="checkbox"]:checked { border-color: var(--fwtk-accent); background: var(--fwtk-accent); }
+.fwtk-login #login input[type="checkbox"]:checked::before {
+	float: none;
+	display: block;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	filter: brightness(0) invert(1);
+}
+.fwtk-login #login .submit { margin: 0; }
+.fwtk-login.wp-core-ui .button-primary {
+	float: none;
+	width: 100%;
+	min-height: 54px;
+	margin: 0;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--fwtk-button);
+	box-shadow: none;
+	color: var(--fwtk-on-button);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-shadow: none;
+}
+.fwtk-login.wp-core-ui .button-primary:hover,
+.fwtk-login.wp-core-ui .button-primary:focus { background: var(--fwtk-button-alt); color: var(--fwtk-on-button); }
+.fwtk-login.wp-core-ui .button-primary:focus-visible { outline: 3px solid var(--fwtk-accent); outline-offset: 2px; }
+.fwtk-login.wp-core-ui .button:not(.button-primary):not(.wp-hide-pw) {
+	min-height: 44px;
+	border-color: var(--fwtk-edge);
+	border-radius: 14px;
+	color: var(--fwtk-accent);
+	font-family: inherit;
+}
+
+.fwtk-login #nav,
+.fwtk-login #backtoblog,
+.fwtk-login .privacy-policy-page-link {
+	margin: 14px 0 0;
+	padding: 0;
+	width: auto;
+	text-align: left;
+	font-size: 15px;
+}
+.fwtk-login #nav a,
+.fwtk-login #backtoblog a,
+.fwtk-login .privacy-policy-page-link a {
+	display: inline-block;
+	padding: 6px 0;
+	color: var(--fwtk-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.fwtk-login #backtoblog { margin-top: 2px; }
+.fwtk-login #backtoblog a { color: var(--fwtk-text); }
+.fwtk-login .privacy-policy-page-link { margin: 2px 0 0; }
+.fwtk-login a:focus-visible { outline: 3px solid var(--fwtk-accent); outline-offset: 2px; box-shadow: none; }
+
+.fwtk-login .message,
+.fwtk-login .notice,
+.fwtk-login .success,
+.fwtk-login #login_error {
+	margin: 0 0 22px;
+	padding: 14px 16px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--fwtk-tint);
+	box-shadow: none;
+	color: var(--fwtk-text);
+	font-size: 15px;
+	line-height: 1.45;
+}
+.fwtk-login #login_error { background: #fbe9e7; color: #7a1c12; }
+.fwtk-login #login_error a { color: inherit; }
+.fwtk-login .language-switcher { margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--fwtk-line); text-align: left; }
+.fwtk-login #language-switcher { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; }
+.fwtk-login #language-switcher select { flex: 1; min-width: 0; height: 44px; font-size: 15px; }
+.fwtk-login #language-switcher .dashicons { color: var(--fwtk-text); }
+
+@media (max-width: 760px) {
+	.fwtk-card { border-radius: 22px; }
+	.fwtk-panel { flex-basis: 100%; gap: 20px; }
+	.fwtk-panel .fwtk-logo { max-height: 72px; }
+}

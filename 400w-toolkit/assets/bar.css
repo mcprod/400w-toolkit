@@ -1,0 +1,120 @@
+/* Admin bar, in the admin and on the website. */
+#wpadminbar {
+	background: var(--fwtk-bar);
+	color: var(--fwtk-on-bar);
+	font-family: var(--fwtk-body);
+}
+#wpadminbar * { font-family: inherit; }
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon,
+#wpadminbar .ab-icon,
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before { color: var(--fwtk-on-bar); }
+#wpadminbar .ab-top-menu > li > .ab-item { font-size: 14px; font-weight: 500; }
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus {
+	background: color-mix(in srgb, var(--fwtk-on-bar) 14%, transparent);
+	color: var(--fwtk-on-bar);
+}
+#wpadminbar:not(.mobile) > #wp-toolbar li:hover span.ab-label,
+#wpadminbar > #wp-toolbar li.hover span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar a:focus span.ab-label,
+#wpadminbar:not(.mobile) li:hover .ab-icon,
+#wpadminbar li.hover .ab-icon { color: var(--fwtk-on-bar); }
+#wpadminbar .fwtk-bar-icon { display: inline-flex; align-items: center; }
+#wpadminbar .fwtk-bar-icon .fwtk-icon { display: block; }
+/* Core draws its own icon beside or before the label, depending on the WordPress version. */
+#wpadminbar .ab-item:has(> .fwtk-bar-icon)::before,
+#wpadminbar .fwtk-bar-icon::before { content: none !important; }
+#wpadminbar .ab-item:has(> .fwtk-bar-icon) > .ab-icon:not(.fwtk-bar-icon) { display: none !important; }
+#wpadminbar .ab-item > .fwtk-bar-icon.ab-icon { display: inline-flex !important; }
+#wpadminbar .fwtk-count {
+	display: inline-block;
+	min-width: 20px;
+	box-sizing: border-box;
+	margin-left: 5px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--fwtk-on-bar);
+	color: var(--fwtk-bar);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 19px;
+	text-align: center;
+}
+#wpadminbar .fwtk-initials {
+	display: inline-grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	margin-right: 9px;
+	border-radius: 50%;
+	background: var(--fwtk-on-bar);
+	color: var(--fwtk-bar);
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	vertical-align: middle;
+}
+#wpadminbar #wp-admin-bar-my-account.with-avatar > .ab-empty-item img,
+#wpadminbar #wp-admin-bar-my-account.with-avatar > a img { display: none; }
+/* Drop-downs */
+#wpadminbar .menupop .ab-sub-wrapper {
+	margin-top: 4px;
+	padding: 8px;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 14px 40px rgba(0, 0, 0, 0.26);
+}
+#wpadminbar .menupop .ab-sub-wrapper::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -6px;
+	height: 8px;
+}
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,
+#wpadminbar .ab-submenu { padding: 0; background: none; }
+#wpadminbar .menupop .ab-sub-wrapper .ab-item,
+#wpadminbar .quicklinks .menupop ul li a.ab-item {
+	height: auto;
+	min-width: 170px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	color: var(--fwtk-text);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+#wpadminbar .quicklinks .menupop ul li a.ab-item:hover,
+#wpadminbar .quicklinks .menupop ul li a.ab-item:focus { background: var(--fwtk-tint); color: var(--fwtk-text); }
+#wpadminbar #wp-admin-bar-my-account.with-avatar #wp-admin-bar-user-actions > li { margin-left: 0; }
+
+@media screen and (min-width: 783px) {
+	/* On the website the bar keeps its usual height, so themes with sticky headers still line up. */
+	#wpadminbar .ab-top-menu > li > .ab-item { padding: 0 12px; }
+	#wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { float: left; box-sizing: border-box; width: 19px; height: 32px; margin: 0 8px 0 0; padding: 0; }
+
+	#wpadminbar #wp-toolbar .ab-item > .fwtk-bar-icon.ab-icon { top: 0; }
+	/* Other plugins' screens keep the usual height, because some place their own bars right below it. */
+	html.wp-toolbar:has(> body.fwtk-tall) { --wp-admin--admin-bar--height: 48px; }
+	.fwtk-tall #wpadminbar,
+	.fwtk-tall #wpadminbar .ab-top-menu > li > .ab-item,
+	.fwtk-tall #wpadminbar #wp-toolbar .fwtk-bar-icon.ab-icon { height: 48px; }
+	.fwtk-tall #wpadminbar .quicklinks > ul > li > a,
+	.fwtk-tall #wpadminbar .ab-top-menu > li > .ab-item { line-height: 48px; }
+	.fwtk-tall #wpadminbar .fwtk-initials { width: 30px; height: 30px; font-size: 12px; }
+}
+@media screen and (max-width: 782px) {
+	#wpadminbar .fwtk-bar-icon .fwtk-icon { width: 26px; height: 26px; }
+	#wpadminbar .fwtk-bar-icon.ab-icon { display: grid; place-items: center; width: 52px; height: 46px; margin: 0; padding: 0; }
+	#wpadminbar #wp-admin-bar-site-name > .ab-item { text-indent: 0; overflow: hidden; }
+	#wpadminbar #wp-admin-bar-my-account > a.ab-item { display: grid; place-items: center; width: 52px; padding: 0; text-indent: 0; }
+	#wpadminbar #wp-admin-bar-my-account .display-name { display: none; }
+	#wpadminbar .fwtk-initials { position: static; margin: 0; width: 30px; height: 30px; text-indent: 0; }
+}

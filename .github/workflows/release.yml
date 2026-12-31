@@ -1,0 +1,36 @@
+# Publishes a release when a new version number reaches the main branch. Sites pick it up from there.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the PHP files
+        run: find 400w-toolkit -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Build
+        id: build
+        run: |
+          version="$(python3 tools/build.py)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Publish, unless this version is already out
+        env:
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Version $VERSION is already published."
+            exit 0
+          fi
+          gh release create "v$VERSION" dist/400w-toolkit.zip dist/update.json --target "$GITHUB_SHA" --title "$VERSION" --notes-file dist/notes.md --latest
